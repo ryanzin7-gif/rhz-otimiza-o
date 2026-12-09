@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b12">
+<title>RHZ SENSI — Otimização</title>
+<style>
+:root{--bg:#070b12;--panel:#0d1420;--panel2:#101a28;--line:#1d2a3b;--text:#edf4ff;--muted:#8795a8;--cyan:#39d5d0;--blue:#2697e8;--green:#26bd89}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#10283a 0,transparent 40%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:22px 18px 14px;max-width:760px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#04121b;font-weight:950;font-size:20px;box-shadow:0 8px 28px #159bd344}.brand h1{font-size:21px;letter-spacing:1.5px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px;letter-spacing:.8px}.hero{max-width:760px;margin:8px auto 18px;padding:0 18px}.hero-card{padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#101d2c,#0a111b)}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px}.hero h2{font-size:25px;line-height:1.15;margin:9px 0}.hero p{color:var(--muted);margin:0;line-height:1.5}.device-row{display:flex;gap:10px;margin-top:18px}.device{flex:1;border:1px solid var(--line);border-radius:13px;background:#0b1420;color:var(--text);padding:13px;cursor:pointer;font-weight:700}.device.active{border-color:var(--cyan);background:#102b34}.device small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+main{max-width:760px;margin:auto;padding:0 18px 112px}.progress{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:17px;margin-bottom:17px}.progress-top{display:flex;justify-content:space-between;align-items:center;font-weight:800}.percent{font-size:23px;color:var(--cyan)}.track{height:7px;background:#1b2938;border-radius:99px;overflow:hidden;margin-top:12px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .2s}
+.section{display:none}.section.active{display:block}.section-head{margin:22px 2px 12px}.section-head h3{margin:0;font-size:19px}.section-head p{margin:4px 0;color:var(--muted);font-size:13px}.task{display:flex;gap:13px;align-items:center;background:linear-gradient(110deg,#0e1723,#0a111a);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;min-height:68px}.task input{appearance:none;width:25px;height:25px;flex:0 0 25px;border-radius:7px;border:1px solid #496078;background:#101b29;display:grid;place-items:center;cursor:pointer}.task input:checked{background:var(--green);border-color:var(--green)}.task input:checked:after{content:"✓";font-weight:900;color:#062016}.task strong{display:block;font-size:14px}.task small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.info{border:1px solid #25465b;background:#0c1b28;border-radius:14px;padding:14px;color:#a9c5d7;font-size:13px;line-height:1.5;margin:13px 0}.rangebox{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin:10px 0}.rangebox label{display:flex;justify-content:space-between;font-weight:700;font-size:14px}.rangebox input{width:100%;accent-color:var(--cyan);margin-top:14px}.rangebox output{color:var(--cyan)}.guide{padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:10px 0}.guide b{display:block;margin-bottom:5px}.guide p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+nav{position:fixed;bottom:0;left:0;right:0;background:#080e17ee;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px max(12px,env(safe-area-inset-bottom));z-index:5}nav button{flex:1;max-width:145px;background:none;border:0;color:#718198;padding:8px 2px;cursor:pointer;font-size:11px;font-weight:700}nav button span{display:block;font-size:20px;margin-bottom:3px}nav button.active{color:var(--cyan)}.footer{text-align:center;color:#607086;font-size:11px;padding:25px 0 8px}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">RHZ</div><div><h1>RHZ SENSI</h1><p>OTIMIZAÇÃO • DESEMPENHO • GUIAS</p></div></div></header>
+<section class="hero"><div class="hero-card"><div class="eyebrow">SEU DESEMPENHO, DO SEU JEITO</div><h2>Prepare seu aparelho<br>para jogar melhor.</h2><p>Checklist e dicas simples para organizar o celular e ajustar sua experiência de jogo.</p>
+<div class="device-row"><button class="device active" id="android" onclick="setDevice('Android')">🤖 Android<small>Configurações do sistema</small></button><button class="device" id="iphone" onclick="setDevice('iPhone')"> iPhone<small>Ajustes do iOS</small></button></div></div></section>
+<main>
+<div class="progress"><div class="progress-top"><span>Progresso da otimização</span><span class="percent" id="percent">0%</span></div><div class="track"><div class="fill" id="fill"></div></div><div style="color:var(--muted);font-size:12px;margin-top:8px" id="count">0 de 8 etapas concluídas</div></div>
+<section class="section active" id="turbo"><div class="section-head"><h3>⚡ Turbo</h3><p>Preparação rápida antes de abrir o jogo.</p></div>
+<label class="task"><input type="checkbox" class="progress-check"><span><strong>Fechar aplicativos que não está usando</strong><small>Libere recursos encerrando apps manualmente.</small></span></label>
+<label class="task"><input type="checkbox" class="progress-check"><span><strong>Ativar o modo de jogo</strong><small>Use o recurso nativo do seu aparelho, se disponível.</small></span></label>
+<label class="task"><input type="checkbox" class="progress-check"><span><strong>Conferir a conexão</strong><small>Prefira uma rede estável e evite downloads durante a partida.</small></span></label>
+<label class="task"><input type="checkbox" class="progress-check"><span><strong>Verificar espaço livre</strong><small>Mantenha armazenamento disponível para o sistema funcionar bem.</small></span></label>
+<div class="info">Estas etapas são orientações: o site não altera configurações do celular automaticamente.</div></section>
+<section class="section" id="sistema"><div class="section-head"><h3>☷ Sistema</h3><p>Checklist de ajustes seguros para seu aparelho.</p></div>
+<label class="task"><input type="checkbox" class="progress-check"><span><strong>Desativar economia de bateria durante o jogo</strong><small>Se necessário, reative depois para economizar energia.</small></span></label>
+<label class="task"><input type="checkbox" class="progress-check"><span><strong>Ativar Não Perturbe</strong><small>Evite notificações interrompendo a partida.</small></span></label>
+<label class="task"><input type="checkbox" class="progress-check"><span><strong>Conferir atualizações do sistema e do jogo</strong><small>Instale atualizações pelas configurações e lojas oficiais.</small></span></label>
+<label class="task"><input type="checkbox" class="progress-check"><span><strong>Deixar o aparelho respirar</strong><small>Evite jogar enquanto carrega se estiver aquecendo muito.</small></span></label>
+<div class="info">Não use apps que prometem FPS impossível, pedem sua senha ou modificam arquivos do jogo. Nenhum ajuste garante FPS fixo.</div></section>
+<section class="section" id="sensi"><div class="section-head"><h3>🎯 Sensi</h3><p>Área para anotar e testar seus ajustes dentro do jogo.</p></div>
+<div class="rangebox"><label>Geral <output id="v1">90</output></label><input type="range" min="0" max="200" value="90" oninput="v1.textContent=this.value"></div>
+<div class="rangebox"><label>Ponto vermelho <output id="v2">85</output></label><input type="range" min="0" max="200" value="85" oninput="v2.textContent=this.value"></div>
+<div class="rangebox"><label>Mira 2x <output id="v3">80</output></label><input type="range" min="0" max="200" value="80" oninput="v3.textContent=this.value"></div>
+<div class="rangebox"><label>Mira 4x <output id="v4">75</output></label><input type="range" min="0" max="200" value="75" oninput="v4.textContent=this.value"></div>
+<div class="rangebox"><label>Olhadinha <output id="v5">70</output></label><input type="range" min="0" max="200" value="70" oninput="v5.textContent=this.value"></div>
+<div class="info">Valores iniciais ilustrativos, não são uma configuração universal. Ajuste aos poucos nas opções oficiais do jogo e respeite os limites disponíveis no seu aparelho.</div></section>
+<section class="section" id="guias"><div class="section-head"><h3>▣ Guias</h3><p>Passos simples para uma experiência mais estável.</p></div>
+<div class="guide"><b>1. Antes de jogar</b><p>Feche apps que não precisa, confira a conexão e deixe o celular em uma temperatura confortável.</p></div>
+<div class="guide"><b>2. Dentro do jogo</b><p>Comece com gráficos equilibrados e teste a opção de FPS oferecida oficialmente pelo jogo.</p></div>
+<div class="guide"><b>3. Se estiver travando</b><p>Reinicie o aparelho, confira o espaço livre e veja se há atualização disponível.</p></div></section>
+<section class="section" id="dicas"><div class="section-head"><h3>♧ Dicas</h3><p>Pequenos cuidados que fazem diferença.</p></div>
+<div class="guide"><b>Evite superaquecimento</b><p>Calor pode reduzir o desempenho. Faça pausas se o aparelho esquentar demais.</p></div>
+<div class="guide"><b>Não instale otimizadores desconhecidos</b><p>Prefira recursos que já vêm no celular e nunca informe sua senha em sites de otimização.</p></div>
+<div class="guide"><b>Teste uma mudança por vez</b><p>Assim fica mais fácil perceber o que realmente ajudou no seu aparelho.</p></div></section>
+<div class="footer">RHZ SENSI • Projeto independente • Não afiliado ao Garena Free Fire</div>
+</main>
+<nav>
+<button class="active" data-tab="turbo"><span>ϟ</span>Turbo</button><button data-tab="sistema"><span>☷</span>Sistema</button><button data-tab="sensi"><span>⊙</span>Sensi</button><button data-tab="guias"><span>▣</span>Guias</button><button data-tab="dicas"><span>♧</span>Dicas</button>
+</nav>
+<script>
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'});}));
+const checks=[...document.querySelectorAll('.progress-check')];
+function update(){let n=checks.filter(c=>c.checked).length,p=Math.round(n/checks.length*100);document.getElementById('percent').textContent=p+'%';document.getElementById('fill').style.width=p+'%';document.getElementById('count').textContent=n+' de '+checks.length+' etapas concluídas';}
+checks.forEach(c=>c.addEventListener('change',update));
+function setDevice(d){document.getElementById('android').classList.toggle('active',d==='Android');document.getElementById('iphone').classList.toggle('active',d==='iPhone');}
+</script>
+</body></html>
